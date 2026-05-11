@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeurOS — How Your Brain Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020a12;
+  --bg2: #050f1a;
+  --bg3: #0a1828;
+  --cyan: #00e5ff;
+  --blue: #0066ff;
+  --ice: #a8d8ff;
+  --gold: #ffc842;
+  --red: #ff4d6d;
+  --green: #00ffb3;
+  --text: #e8f4ff;
+  --muted: #7090a8;
+  --glass: rgba(0,200,255,0.06);
+  --glass-border: rgba(0,200,255,0.15);
+  --glow-cyan: 0 0 40px rgba(0,229,255,0.3);
+  --glow-blue: 0 0 40px rgba(0,102,255,0.3);
+  --glow-gold: 0 0 40px rgba(255,200,66,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 1rem 3rem;
+  background: rgba(2,10,18,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif; font-weight:800; font-size:1.3rem;
+  color: var(--cyan);
+  text-decoration:none;
+  letter-spacing: 2px;
+  text-shadow: var(--glow-cyan);
+}
+.nav-links { display:flex; gap:0.25rem; }
+.nav-links a {
+  color: var(--muted); text-decoration:none; font-size:0.85rem;
+  padding: 0.4rem 0.9rem; border-radius:50px;
+  transition: all 0.2s; letter-spacing:0.5px;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--cyan); background: rgba(0,229,255,0.08);
+}
+.nav-cta {
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color: #000 !important; font-weight:600 !important;
+  padding: 0.45rem 1.2rem !important; border-radius:50px !important;
+}
+.nav-cta:hover { box-shadow: var(--glow-cyan); transform:translateY(-1px); }
+
+/* ── PAGE SYSTEM ── */
+.page { display:none; min-height:100vh; padding-top:70px; }
+.page.active { display:block; }
+
+/* ── HERO ── */
+#page-home {
+  display:none;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,102,255,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,229,255,0.06) 0%, transparent 60%),
+              var(--bg);
+}
+#page-home.active { display:block; }
+
+.hero {
+  min-height: calc(100vh - 70px);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding: 4rem 2rem;
+  position:relative; overflow:hidden;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background: var(--glass); border:1px solid var(--glass-border);
+  padding: 0.4rem 1rem; border-radius:50px;
+  font-size:0.8rem; color:var(--cyan); letter-spacing:1px;
+  margin-bottom:2rem; backdrop-filter:blur(10px);
+}
+.hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight:800; line-height:1;
+  margin-bottom:1.5rem;
+  background: linear-gradient(135deg, #fff 0%, var(--ice) 40%, var(--cyan) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero h1 span { display:block; }
+.hero-sub {
+  font-size:1.2rem; color:var(--muted); max-width:560px;
+  margin:0 auto 3rem; font-weight:300;
+}
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%);
+  color:#000; font-weight:700; font-family:'Syne',sans-serif;
+  padding:0.9rem 2.2rem; border-radius:50px; border:none;
+  cursor:pointer; font-size:0.95rem; letter-spacing:0.5px;
+  transition:all 0.3s; box-shadow: 0 0 30px rgba(0,229,255,0.2);
+}
+.btn-primary:hover { box-shadow:0 0 50px rgba(0,229,255,0.4); transform:translateY(-2px); }
+.btn-ghost {
+  background:transparent; color:var(--text); font-weight:500;
+  padding:0.9rem 2.2rem; border-radius:50px;
+  border:1px solid var(--glass-border); cursor:pointer; font-size:0.95rem;
+  transition:all 0.3s; backdrop-filter:blur(10px);
+}
+.btn-ghost:hover { border-color:var(--cyan); color:var(--cyan); background: var(--glass); }
+
+.hero-brain {
+  margin-top:4rem; position:relative; width:340px; height:340px;
+  display:flex; align-items:center; justify-content:center;
+}
+.brain-glow {
+  position:absolute; width:300px; height:300px; border-radius:50%;
+  background: radial-gradient(circle, rgba(0,102,255,0.2) 0%, rgba(0,229,255,0.08) 50%, transparent 70%);
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+.brain-ring {
+  position:absolute; border-radius:50%; border:1px solid;
+  animation: spin linear infinite;
+}
+.ring1 { width:280px; height:280px; border-color:rgba(0,229,255,0.2); animation-duration:20s; }
+.ring2 { width:240px; height:240px; border-color:rgba(0,102,255,0.15); animation-duration:15s; animation-direction:reverse; }
+.ring3 { width:200px; height:200px; border-color:rgba(0,229,255,0.1); animation-duration:25s; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.brain-svg { position:relative; z-index:2; }
+.neuron-dot {
+  position:absolute; border-radius:50%;
+  background:var(--cyan); box-shadow:0 0 12px var(--cyan);
+  animation: neuronfade 3s ease-in-out infinite;
+}
+@keyframes neuronfade { 0%,100%{opacity:0.3;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }
+
+.stats-row {
+  display:flex; gap:3rem; justify-content:center; flex-wrap:wrap;
+  margin-top:4rem; padding:2rem 3rem;
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; backdrop-filter:blur(20px);
+}
+.stat-item { text-align:center; }
+.stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--cyan); text-shadow:0 0 20px rgba(0,229,255,0.4); }
+.stat-label { font-size:0.8rem; color:var(--muted); letter-spacing:1px; margin-top:0.2rem; }
+
+/* ── SECTIONS GRID ── */
+.explore-grid {
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap:1.5rem; padding:4rem 3rem; max-width:1200px; margin:0 auto;
+}
+.explore-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:2rem; cursor:pointer;
+  transition:all 0.3s; backdrop-filter:blur(10px);
+  position:relative; overflow:hidden;
+}
+.explore-card::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, transparent 60%, rgba(0,229,255,0.04));
+  opacity:0; transition:opacity 0.3s;
+}
+.explore-card:hover { border-color:var(--cyan); transform:translateY(-4px); box-shadow:var(--glow-cyan); }
+.explore-card:hover::before { opacity:1; }
+.card-icon { font-size:2.2rem; margin-bottom:1rem; }
+.card-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:0.5rem; color:#fff; }
+.card-desc { font-size:0.9rem; color:var(--muted); line-height:1.6; }
+.card-arrow { position:absolute; right:1.5rem; top:50%; transform:translateY(-50%); color:var(--cyan); opacity:0; transition:all 0.3s; font-size:1.4rem; }
+.explore-card:hover .card-arrow { opacity:1; right:1.2rem; }
+
+/* ── NEURON PAGE ── */
+#page-neuron {
+  background: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,229,255,0.06) 0%, transparent 60%), var(--bg);
+}
+.page-header {
+  text-align:center; padding:4rem 2rem 2rem;
+}
+.page-header .tag {
+  font-size:0.75rem; letter-spacing:2px; color:var(--cyan);
+  text-transform:uppercase; margin-bottom:1rem; display:block;
+}
+.page-header h2 { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; margin-bottom:1rem; }
+.page-header p { color:var(--muted); max-width:560px; margin:0 auto; font-size:1.05rem; }
+
+.neuron-demo {
+  max-width:900px; margin:3rem auto; padding:0 2rem;
+}
+.neuron-canvas-wrap {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:24px; padding:2rem; backdrop-filter:blur(10px);
+  text-align:center;
+}
+#neuronCanvas { width:100%; max-width:800px; height:200px; cursor:pointer; }
+.fire-btn {
+  margin-top:1.5rem;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color:#000; font-weight:700; font-family:'Syne',sans-serif;
+  padding:0.8rem 2rem; border-radius:50px; border:none;
+  cursor:pointer; font-size:0.9rem; transition:all 0.3s;
+  box-shadow:0 0 20px rgba(0,229,255,0.2);
+}
+.fire-btn:hover { box-shadow:0 0 40px rgba(0,229,255,0.4); transform:scale(1.03); }
+
+.info-cards {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem; max-width:900px; margin:3rem auto; padding:0 2rem;
+}
+.info-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);
+}
+.info-card h4 { font-family:'Syne',sans-serif; font-size:1rem; color:var(--cyan); margin-bottom:0.6rem; }
+.info-card p { font-size:0.9rem; color:var(--muted); line-height:1.65; }
+
+/* ── BRAIN MAP PAGE ── */
+#page-map {
+  background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(0,102,255,0.08) 0%, transparent 60%), var(--bg);
+}
+.brain-map-container {
+  max-width:1000px; margin:0 auto; padding:2rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;
+}
+@media(max-width:700px){ .brain-map-container{ grid-template-columns:1fr; } }
+.brain-interactive { position:relative; }
+.brain-interactive svg { width:100%; }
+.region-info-panel {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:2rem; backdrop-filter:blur(10px);
+  min-height:280px;
+}
+.region-info-panel h3 { font-family:'Syne',sans-serif; font-size:1.4rem; margin-bottom:0.8rem; color:var(--cyan); }
+.region-info-panel p { color:var(--muted); line-height:1.7; margin-bottom:1rem; }
+.region-facts { display:flex; flex-direction:column; gap:0.6rem; }
+.region-fact {
+  display:flex; align-items:flex-start; gap:0.8rem;
+  font-size:0.88rem; color:var(--text);
+}
+.region-fact::before { content:'◈'; color:var(--cyan); flex-shrink:0; }
+.region-default { text-align:center; color:var(--muted); padding:3rem 1rem; font-size:0.95rem; }
+.region-default span { display:block; font-size:2rem; margin-bottom:1rem; }
+
+/* ── MEMORY PAGE ── */
+#page-memory {
+  background: radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,200,66,0.05) 0%, transparent 60%), var(--bg);
+}
+.memory-game {
+  max-width:700px; margin:2rem auto; padding:0 2rem; text-align:center;
+}
+.word-display {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:3rem 2rem; backdrop-filter:blur(10px);
+  margin-bottom:1.5rem; min-height:160px;
+  display:flex; align-items:center; justify-content:center;
+}
+.words-grid { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+.word-chip {
+  background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.3);
+  color:var(--cyan); padding:0.5rem 1.2rem; border-radius:50px;
+  font-family:'Syne',sans-serif; font-size:1rem; font-weight:600;
+  animation: wordIn 0.4s ease backwards;
+}
+@keyframes wordIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
+.recall-grid { display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center; }
+.recall-input {
+  background:rgba(255,255,255,0.05); border:1px solid var(--glass-border);
+  color:var(--text); padding:0.6rem 1.2rem; border-radius:50px;
+  font-size:0.95rem; font-family:'DM Sans',sans-serif;
+  outline:none; transition:border-color 0.2s; width:140px; text-align:center;
+}
+.recall-input:focus { border-color:var(--cyan); }
+.memory-result {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:16px; padding:1.5rem; margin-top:1.5rem;
+  display:none;
+}
+.memory-result.show { display:block; }
+.score-big { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; color:var(--cyan); }
+
+/* ── SLEEP PAGE ── */
+#page-sleep {
+  background: radial-gradient(ellipse 60% 50% at 50% 80%, rgba(0,102,255,0.07) 0%, transparent 60%), var(--bg);
+}
+.sleep-timeline {
+  max-width:900px; margin:2rem auto; padding:0 2rem;
+}
+.sleep-chart {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:2rem; backdrop-filter:blur(10px);
+}
+.sleep-stages { display:flex; flex-direction:column; gap:1.2rem; }
+.sleep-stage { cursor:pointer; }
+.stage-bar-wrap {
+  display:flex; align-items:center; gap:1rem;
+}
+.stage-label { font-family:'Syne',sans-serif; font-size:0.85rem; width:100px; color:var(--muted); flex-shrink:0; }
+.stage-bar-bg { flex:1; height:36px; background:rgba(255,255,255,0.04); border-radius:8px; overflow:hidden; position:relative; }
+.stage-bar { height:100%; border-radius:8px; transition:width 1.5s cubic-bezier(0.16,1,0.3,1); display:flex; align-items:center; padding-left:1rem; font-size:0.78rem; font-weight:600; }
+.stage-desc { font-size:0.82rem; color:var(--muted); margin-top:0.4rem; padding-left:116px; display:none; }
+.sleep-stage.open .stage-desc { display:block; }
+.stage-pct { width:36px; font-family:'Syne',sans-serif; font-size:0.8rem; color:var(--muted); text-align:right; flex-shrink:0; }
+
+/* ── EMOTIONS PAGE ── */
+#page-emotions {
+  background: radial-gradient(ellipse 60% 50% at 20% 80%, rgba(255,77,109,0.06) 0%, transparent 60%), var(--bg);
+}
+.emotion-selector {
+  display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;
+  padding:1rem 2rem 2rem; max-width:800px; margin:0 auto;
+}
+.emotion-btn {
+  background:var(--glass); border:1px solid var(--glass-border);
+  color:var(--text); padding:0.8rem 1.6rem; border-radius:50px;
+  cursor:pointer; font-size:0.95rem; font-family:'Syne',sans-serif;
+  transition:all 0.3s; backdrop-filter:blur(10px);
+}
+.emotion-btn:hover, .emotion-btn.active {
+  transform:translateY(-2px);
+}
+.emotion-display {
+  max-width:800px; margin:0 auto; padding:0 2rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;
+}
+@media(max-width:650px){ .emotion-display{grid-template-columns:1fr;} }
+.brain-lit {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:1.5rem; backdrop-filter:blur(10px); text-align:center;
+}
+.emotion-info {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:2rem; backdrop-filter:blur(10px);
+}
+.emotion-info h3 { font-family:'Syne',sans-serif; font-size:1.3rem; margin-bottom:0.8rem; }
+.emotion-info p { color:var(--muted); font-size:0.92rem; line-height:1.7; }
+
+/* ── NEUROPLASTICITY PAGE ── */
+#page-plasticity {
+  background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,255,179,0.05) 0%, transparent 60%), var(--bg);
+}
+.plasticity-demo {
+  max-width:800px; margin:2rem auto; padding:0 2rem;
+}
+.connections-wrap {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:24px; padding:2rem; backdrop-filter:blur(10px);
+  text-align:center; position:relative;
+}
+#connectionsCanvas { width:100%; height:300px; }
+.learn-btn {
+  margin-top:1.5rem;
+  background:linear-gradient(135deg,var(--green),#00a86b);
+  color:#000; font-weight:700; font-family:'Syne',sans-serif;
+  padding:0.8rem 2rem; border-radius:50px; border:none;
+  cursor:pointer; font-size:0.9rem; transition:all 0.3s;
+  box-shadow:0 0 20px rgba(0,255,179,0.2);
+}
+.learn-btn:hover { box-shadow:0 0 40px rgba(0,255,179,0.4); transform:scale(1.03); }
+.connections-count {
+  position:absolute; top:1.5rem; right:1.5rem;
+  font-family:'Syne',sans-serif; font-size:0.8rem; color:var(--green);
+}
+
+/* ── FACTS PAGE ── */
+#page-facts {
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0,102,255,0.08) 0%, transparent 60%), var(--bg);
+}
+.facts-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem; max-width:1100px; margin:2rem auto; padding:0 2rem;
+}
+.fact-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:20px; padding:2rem; backdrop-filter:blur(10px);
+  transition:all 0.3s; animation:fadeUp 0.5s ease backwards;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.fact-card:hover { border-color:var(--cyan); box-shadow:0 0 30px rgba(0,229,255,0.1); transform:translateY(-3px); }
+.fact-num { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--cyan); opacity:0.3; margin-bottom:0.5rem; }
+.fact-text { font-size:0.95rem; color:var(--text); line-height:1.7; }
+.fact-tag { display:inline-block; margin-top:1rem; font-size:0.75rem; color:var(--cyan); background:rgba(0,229,255,0.1); padding:0.25rem 0.8rem; border-radius:50px; }
+
+/* ── QUIZ PAGE ── */
+#page-quiz {
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,200,66,0.05) 0%, transparent 60%), var(--bg);
+}
+.quiz-container {
+  max-width:700px; margin:2rem auto; padding:0 2rem;
+}
+.quiz-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:24px; padding:2.5rem; backdrop-filter:blur(10px);
+}
+.quiz-progress {
+  display:flex; gap:0.4rem; margin-bottom:2rem;
+}
+.q-dot {
+  flex:1; height:3px; background:rgba(255,255,255,0.1); border-radius:2px;
+  transition:background 0.3s;
+}
+.q-dot.done { background:var(--cyan); }
+.quiz-q { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:1.5rem; line-height:1.5; }
+.quiz-options { display:flex; flex-direction:column; gap:0.8rem; }
+.quiz-opt {
+  background:rgba(255,255,255,0.04); border:1px solid var(--glass-border);
+  color:var(--text); padding:1rem 1.4rem; border-radius:14px;
+  cursor:pointer; text-align:left; font-size:0.95rem;
+  transition:all 0.2s; font-family:'DM Sans',sans-serif;
+}
+.quiz-opt:hover { border-color:var(--cyan); background:rgba(0,229,255,0.07); color:#fff; }
+.quiz-opt.selected { border-color:var(--cyan); background:rgba(0,229,255,0.12); }
+.quiz-result {
+  text-align:center; display:none;
+}
+.quiz-result.show { display:block; }
+.result-type { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; margin-bottom:1rem; }
+.result-desc { color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
+.result-badge {
+  display:inline-block; padding:0.6rem 1.8rem; border-radius:50px;
+  font-family:'Syne',sans-serif; font-weight:700; font-size:1rem;
+  margin-bottom:1.5rem;
+}
+
+/* ── ABOUT PAGE ── */
+#page-about {
+  background: radial-gradient(ellipse 70% 50% at 30% 30%, rgba(0,229,255,0.06) 0%, transparent 60%), var(--bg);
+}
+.about-container {
+  max-width:800px; margin:2rem auto; padding:0 2rem;
+}
+.about-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:24px; padding:3rem; backdrop-filter:blur(10px);
+  margin-bottom:2rem;
+}
+.about-avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg, var(--cyan), var(--blue));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:#000;
+  margin-bottom:1.5rem; box-shadow:0 0 30px rgba(0,229,255,0.3);
+}
+.about-name { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; margin-bottom:0.3rem; }
+.about-title { color:var(--cyan); font-size:0.9rem; letter-spacing:1px; margin-bottom:1.5rem; }
+.about-bio { color:var(--muted); line-height:1.8; font-size:1rem; }
+.about-links { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+.about-link {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:rgba(0,229,255,0.08); border:1px solid var(--glass-border);
+  color:var(--cyan); padding:0.6rem 1.4rem; border-radius:50px;
+  text-decoration:none; font-size:0.88rem; transition:all 0.2s;
+}
+.about-link:hover { background:rgba(0,229,255,0.15); box-shadow:0 0 20px rgba(0,229,255,0.15); }
+.creds-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1rem;
+}
+.cred-item {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:14px; padding:1rem 1.2rem; backdrop-filter:blur(10px);
+}
+.cred-item h5 { font-family:'Syne',sans-serif; font-size:0.85rem; color:#fff; margin-bottom:0.3rem; }
+.cred-item p { font-size:0.78rem; color:var(--muted); }
+
+/* ── FOOTER ── */
+footer {
+  text-align:center; padding:3rem 2rem;
+  border-top:1px solid var(--glass-border);
+  color:var(--muted); font-size:0.85rem;
+}
+footer span { color:var(--cyan); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:rgba(0,229,255,0.3); border-radius:3px; }
+
+/* ── GLOW TEXT ── */
+.glow { color:var(--cyan); text-shadow:0 0 20px rgba(0,229,255,0.5); }
+.glow-gold { color:var(--gold); text-shadow:0 0 20px rgba(255,200,66,0.4); }
+.glow-red { color:var(--red); text-shadow:0 0 20px rgba(255,77,109,0.4); }
+.glow-green { color:var(--green); text-shadow:0 0 20px rgba(0,255,179,0.4); }
+
+/* ── DIVIDER ── */
+.section-divider {
+  max-width:900px; margin:0 auto;
+  border:none; border-top:1px solid var(--glass-border);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">NeurOS</a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('neuron')" id="nav-neuron">Neurons</a>
+    <a href="#" onclick="showPage('map')" id="nav-map">Brain Map</a>
+    <a href="#" onclick="showPage('memory')" id="nav-memory">Memory</a>
+    <a href="#" onclick="showPage('sleep')" id="nav-sleep">Sleep</a>
+    <a href="#" onclick="showPage('emotions')" id="nav-emotions">Emotions</a>
+    <a href="#" onclick="showPage('plasticity')" id="nav-plasticity">Neuroplasticity</a>
+    <a href="#" onclick="showPage('facts')" id="nav-facts">Mind-Blows</a>
+    <a href="#" onclick="showPage('quiz')" id="nav-quiz" class="nav-cta">Take Quiz</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">INTERACTIVE NEUROSCIENCE GUIDE</div>
+    <h1>
+      <span>How Your</span>
+      <span class="glow">Brain</span>
+      <span>Works.</span>
+    </h1>
+    <p class="hero-sub">An interactive journey through the most complex object in the known universe — built for curious minds.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('neuron')">Start Exploring →</button>
+      <button class="btn-ghost" onclick="showPage('quiz')">Take the Quiz</button>
+    </div>
+
+    <div class="hero-brain">
+      <div class="brain-glow"></div>
+      <div class="brain-ring ring1"></div>
+      <div class="brain-ring ring2"></div>
+      <div class="brain-ring ring3"></div>
+      <svg class="brain-svg" width="160" height="140" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 20 C50 20 25 35 25 58 C25 68 30 76 38 82 C32 86 28 93 30 101 C33 112 46 118 60 115 C65 122 72 126 80 126 C88 126 95 122 100 115 C114 118 127 112 130 101 C132 93 128 86 122 82 C130 76 135 68 135 58 C135 35 110 20 80 20Z" stroke="rgba(0,229,255,0.6)" stroke-width="1.5" fill="rgba(0,102,255,0.08)"/>
+        <path d="M80 20 C80 20 78 45 75 60 C72 75 68 85 70 100" stroke="rgba(0,229,255,0.3)" stroke-width="1" fill="none"/>
+        <path d="M55 35 C60 40 62 52 58 65 C54 78 52 90 55 105" stroke="rgba(0,229,255,0.2)" stroke-width="1" fill="none"/>
+        <path d="M105 35 C100 40 98 52 102 65 C106 78 108 90 105 105" stroke="rgba(0,229,255,0.2)" stroke-width="1" fill="none"/>
+        <circle cx="80" cy="72" r="3" fill="var(--cyan)" opacity="0.8"/>
+        <circle cx="60" cy="60" r="2" fill="var(--cyan)" opacity="0.6"/>
+        <circle cx="100" cy="60" r="2" fill="var(--cyan)" opacity="0.6"/>
+        <circle cx="65" cy="90" r="2" fill="var(--cyan)" opacity="0.5"/>
+        <circle cx="95" cy="90" r="2" fill="var(--cyan)" opacity="0.5"/>
+        <line x1="80" y1="72" x2="60" y2="60" stroke="rgba(0,229,255,0.4)" stroke-width="0.8"/>
+        <line x1="80" y1="72" x2="100" y2="60" stroke="rgba(0,229,255,0.4)" stroke-width="0.8"/>
+        <line x1="60" y1="60" x2="65" y2="90" stroke="rgba(0,229,255,0.25)" stroke-width="0.8"/>
+        <line x1="100" y1="60" x2="95" y2="90" stroke="rgba(0,229,255,0.25)" stroke-width="0.8"/>
+      </svg>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">86B</div><div class="stat-label">NEURONS</div></div>
+      <div class="stat-item"><div class="stat-num">100T</div><div class="stat-label">CONNECTIONS</div></div>
+      <div class="stat-item"><div class="stat-num">20W</div><div class="stat-label">POWER USAGE</div></div>
+      <div class="stat-item"><div class="stat-num">2.5M</div><div class="stat-label">GB STORAGE</div></div>
+      <div class="stat-item"><div class="stat-num">120m/s</div><div class="stat-label">SIGNAL SPEED</div></div>
+    </div>
+  </section>
+
+  <section style="padding:2rem 3rem 4rem; max-width:1200px; margin:0 auto;">
+    <p style="text-align:center;color:var(--muted);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;">EXPLORE ALL SECTIONS</p>
+    <div class="explore-grid" style="padding:0;">
+      <div class="explore-card" onclick="showPage('neuron')">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">What is a Neuron?</div>
+        <div class="card-desc">Fire signals, watch electricity travel. Your brain in action.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('map')">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">Brain Map</div>
+        <div class="card-desc">Click regions of the brain to discover their secrets.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('memory')">
+        <div class="card-icon">🧩</div>
+        <div class="card-title">Memory Lab</div>
+        <div class="card-desc">Test your working memory. Discover how memory really forms.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('sleep')">
+        <div class="card-icon">🌙</div>
+        <div class="card-title">Sleep Science</div>
+        <div class="card-desc">What happens in your brain while you're sleeping?</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('emotions')">
+        <div class="card-icon">🎭</div>
+        <div class="card-title">Emotions</div>
+        <div class="card-desc">Pick an emotion and watch your brain light up.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('plasticity')">
+        <div class="card-icon">🌱</div>
+        <div class="card-title">Neuroplasticity</div>
+        <div class="card-desc">Your brain rewires itself every time you learn. Watch it happen.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('facts')">
+        <div class="card-icon">🤯</div>
+        <div class="card-title">Mind-Blowing Facts</div>
+        <div class="card-desc">12 facts about your brain that will genuinely surprise you.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('quiz')">
+        <div class="card-icon">🎮</div>
+        <div class="card-title">Brain Type Quiz</div>
+        <div class="card-desc">6 questions. Find out what kind of thinker you really are.</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="explore-card" onclick="showPage('about')">
+        <div class="card-icon">👤</div>
+        <div class="card-title">About the Creator</div>
+        <div class="card-desc">Built by Nilaksha Srivastava.</div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </section>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ NEURONS ═══════════════ -->
+<div id="page-neuron" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 01</span>
+    <h2>What Is a <span class="glow">Neuron?</span></h2>
+    <p>The basic unit of your brain. 86 billion of them. Click to fire one.</p>
+  </div>
+  <div class="neuron-demo">
+    <div class="neuron-canvas-wrap">
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">👇 Click the button to fire an electrical signal through the neuron</p>
+      <canvas id="neuronCanvas" width="800" height="200"></canvas>
+      <button class="fire-btn" onclick="fireNeuron()">⚡ Fire Signal</button>
+    </div>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <h4>Cell Body (Soma)</h4>
+      <p>The neuron's control center. Contains the nucleus and processes incoming signals from other neurons before deciding whether to fire.</p>
+    </div>
+    <div class="info-card">
+      <h4>Dendrites</h4>
+      <p>Branch-like extensions that receive signals from neighboring neurons. One neuron can have thousands of dendrites.</p>
+    </div>
+    <div class="info-card">
+      <h4>Axon</h4>
+      <p>The long wire that transmits electrical signals away from the cell body. Can be up to 1 meter long in some neurons.</p>
+    </div>
+    <div class="info-card">
+      <h4>Synaptic Terminal</h4>
+      <p>Where the signal jumps to the next neuron using chemical messengers called neurotransmitters — like dopamine and serotonin.</p>
+    </div>
+    <div class="info-card">
+      <h4>Myelin Sheath</h4>
+      <p>A fatty coating that wraps the axon like insulation on a wire. It speeds up signal transmission up to 100× faster.</p>
+    </div>
+    <div class="info-card">
+      <h4>Action Potential</h4>
+      <p>The electrical signal itself — a wave of changing voltage that travels down the axon at up to 120 meters per second.</p>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.9rem;font-style:italic;max-width:600px;margin:0 auto;">
+    "Every thought you've ever had, every memory, every feeling — was just electricity jumping between cells like this."
+  </div>
+  <div style="text-align:center;padding:2rem;">
+    <button class="btn-primary" onclick="showPage('map')">Next: Brain Map →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ BRAIN MAP ═══════════════ -->
+<div id="page-map" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 02</span>
+    <h2>The <span class="glow">Brain Map</span></h2>
+    <p>Click any region to explore what it controls.</p>
+  </div>
+  <div class="brain-map-container">
+    <div class="brain-interactive">
+      <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow-filter">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Brain outline -->
+        <path d="M200 40 C140 40 90 65 85 100 C80 118 88 132 98 142 C85 150 75 165 78 182 C82 202 100 214 122 212 C128 228 140 240 158 246 C168 252 178 254 188 254 L212 254 C222 254 232 252 242 246 C260 240 272 228 278 212 C300 214 318 202 322 182 C325 165 315 150 302 142 C312 132 320 118 315 100 C310 65 260 40 200 40Z" fill="rgba(0,40,80,0.6)" stroke="rgba(0,229,255,0.4)" stroke-width="1.5"/>
+        <!-- Frontal Lobe -->
+        <path id="region-frontal" class="brain-region" onclick="selectRegion('frontal')"
+          d="M200 40 C175 40 150 48 132 62 C118 73 110 88 108 103 C125 95 145 90 165 88 C175 87 188 86 200 86 C212 86 225 87 235 88 C255 90 275 95 292 103 C290 88 282 73 268 62 C250 48 225 40 200 40Z"
+          fill="rgba(0,102,255,0.15)" stroke="rgba(0,102,255,0.5)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="200" y="68" text-anchor="middle" fill="rgba(100,180,255,0.9)" font-size="11" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Frontal Lobe</text>
+        <!-- Parietal Lobe -->
+        <path id="region-parietal" class="brain-region" onclick="selectRegion('parietal')"
+          d="M108 103 C110 118 116 130 124 140 C140 156 162 164 200 164 C238 164 260 156 276 140 C284 130 290 118 292 103 C275 95 255 90 235 88 C225 87 212 86 200 86 C188 86 175 87 165 88 C145 90 125 95 108 103Z"
+          fill="rgba(0,180,255,0.1)" stroke="rgba(0,180,255,0.4)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="200" y="132" text-anchor="middle" fill="rgba(100,220,255,0.9)" font-size="11" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Parietal Lobe</text>
+        <!-- Temporal Lobe Left -->
+        <path id="region-temporal" class="brain-region" onclick="selectRegion('temporal')"
+          d="M85 145 C82 158 82 170 85 182 C88 195 96 204 108 210 C118 196 122 178 122 162 C116 158 108 152 100 145 Z"
+          fill="rgba(0,255,150,0.1)" stroke="rgba(0,255,150,0.4)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="82" y="178" text-anchor="middle" fill="rgba(100,255,200,0.9)" font-size="9" font-family="Syne,sans-serif" font-weight="600" pointer-events="none" transform="rotate(-20,82,178)">Temporal</text>
+        <!-- Temporal Lobe Right -->
+        <path onclick="selectRegion('temporal')"
+          d="M315 145 C318 152 310 158 304 162 C304 178 308 196 318 210 C330 204 338 195 341 182 C344 170 344 158 341 145 Z"
+          fill="rgba(0,255,150,0.1)" stroke="rgba(0,255,150,0.4)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="328" y="178" text-anchor="middle" fill="rgba(100,255,200,0.9)" font-size="9" font-family="Syne,sans-serif" font-weight="600" pointer-events="none" transform="rotate(20,328,178)">Temporal</text>
+        <!-- Occipital Lobe -->
+        <path id="region-occipital" class="brain-region" onclick="selectRegion('occipital')"
+          d="M160 220 C168 238 182 246 200 248 C218 246 232 238 240 220 C228 216 216 214 200 214 C184 214 172 216 160 220Z"
+          fill="rgba(255,200,66,0.12)" stroke="rgba(255,200,66,0.45)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="200" y="236" text-anchor="middle" fill="rgba(255,220,120,0.9)" font-size="11" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Occipital</text>
+        <!-- Cerebellum -->
+        <path id="region-cerebellum" class="brain-region" onclick="selectRegion('cerebellum')"
+          d="M140 258 C148 272 168 284 200 286 C232 284 252 272 260 258 C248 252 226 248 200 248 C174 248 152 252 140 258Z"
+          fill="rgba(255,77,109,0.1)" stroke="rgba(255,77,109,0.4)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="200" y="272" text-anchor="middle" fill="rgba(255,130,150,0.9)" font-size="11" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Cerebellum</text>
+        <!-- Amygdala -->
+        <circle id="region-amygdala" class="brain-region" onclick="selectRegion('amygdala')"
+          cx="164" cy="180" r="16"
+          fill="rgba(255,150,0,0.15)" stroke="rgba(255,150,0,0.5)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="164" y="184" text-anchor="middle" fill="rgba(255,190,80,0.9)" font-size="8" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Amygdala</text>
+        <!-- Hippocampus -->
+        <ellipse id="region-hippocampus" class="brain-region" onclick="selectRegion('hippocampus')"
+          cx="236" cy="180" rx="22" ry="14"
+          fill="rgba(180,0,255,0.12)" stroke="rgba(180,100,255,0.45)" stroke-width="1.2" style="cursor:pointer;transition:all 0.2s"/>
+        <text x="236" y="184" text-anchor="middle" fill="rgba(210,150,255,0.9)" font-size="8" font-family="Syne,sans-serif" font-weight="600" pointer-events="none">Hippocampus</text>
+        <!-- Click hint -->
+        <text x="200" y="320" text-anchor="middle" fill="rgba(100,160,200,0.5)" font-size="10" font-family="DM Sans,sans-serif">← Click any region →</text>
+      </svg>
+    </div>
+    <div class="region-info-panel" id="regionPanel">
+      <div class="region-default">
+        <span>🧠</span>
+        <p>Click on any region of the brain to learn what it controls, how it works, and fascinating facts about it.</p>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('memory')">Next: Memory Lab →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ MEMORY ═══════════════ -->
+<div id="page-memory" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 03</span>
+    <h2>The <span class="glow-gold">Memory</span> Lab</h2>
+    <p>Experience your working memory. Can you remember 8 words?</p>
+  </div>
+  <div class="memory-game">
+    <div id="memPhase1">
+      <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.9rem;">You'll see 8 words for 4 seconds. Try to remember as many as possible.</p>
+      <button class="btn-primary" onclick="startMemoryTest()">🧩 Start Memory Test</button>
+    </div>
+    <div id="memPhase2" style="display:none;">
+      <p style="color:var(--cyan);font-size:0.88rem;margin-bottom:1rem;">Memorize these words!</p>
+      <div class="word-display"><div class="words-grid" id="wordsGrid"></div></div>
+      <div id="memCountdown" style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--gold);"></div>
+    </div>
+    <div id="memPhase3" style="display:none;">
+      <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem;">Type the words you remember (one per box):</p>
+      <div class="word-display" style="min-height:auto;padding:2rem;">
+        <div class="recall-grid" id="recallGrid"></div>
+      </div>
+      <button class="btn-primary" style="margin-top:1.5rem;" onclick="checkMemory()">Check My Score</button>
+    </div>
+    <div class="memory-result" id="memResult">
+      <div class="score-big" id="memScore"></div>
+      <p id="memMsg" style="color:var(--muted);margin:1rem 0;"></p>
+      <div id="memCorrect" style="margin:1rem 0;"></div>
+      <div style="background:rgba(0,229,255,0.06);border:1px solid var(--glass-border);border-radius:14px;padding:1.5rem;margin-top:1.5rem;text-align:left;">
+        <h4 style="font-family:'Syne',sans-serif;color:var(--cyan);margin-bottom:0.8rem;">Why can't we remember everything?</h4>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">Your working memory can hold about <strong style="color:#fff;">7 ± 2 items</strong> at once — a discovery by psychologist George Miller in 1956. It's like RAM on a computer: fast, powerful, but limited. Sleep helps move important memories into long-term storage in your hippocampus.</p>
+      </div>
+      <button class="btn-ghost" style="margin-top:1.5rem;" onclick="resetMemory()">Try Again</button>
+    </div>
+  </div>
+  <div class="info-cards" style="margin-top:1rem;">
+    <div class="info-card">
+      <h4>Short-Term Memory</h4>
+      <p>Holds information for 15–30 seconds. Capacity: ~7 items. It's what you used just now for the word test.</p>
+    </div>
+    <div class="info-card">
+      <h4>Long-Term Memory</h4>
+      <p>Virtually unlimited capacity. Formed during sleep when the hippocampus "replays" the day and sends memories to the cortex for permanent storage.</p>
+    </div>
+    <div class="info-card">
+      <h4>Procedural Memory</h4>
+      <p>How you ride a bike or type without thinking. Stored in the cerebellum and basal ganglia — separate from factual memory entirely.</p>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('sleep')">Next: Sleep Science →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ SLEEP ═══════════════ -->
+<div id="page-sleep" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 04</span>
+    <h2>Your Brain <span class="glow">on Sleep</span></h2>
+    <p>Click each stage to see what your brain is actually doing at night.</p>
+  </div>
+  <div class="sleep-timeline">
+    <div class="sleep-chart">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">A typical 8-hour sleep cycle — click any stage</p>
+      <div class="sleep-stages" id="sleepStages"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem;">
+      <div class="info-card">
+        <h4>🧹 Brain Cleanse</h4>
+        <p>During deep sleep, your brain shrinks slightly, allowing cerebrospinal fluid to flush out toxic waste proteins linked to Alzheimer's.</p>
+      </div>
+      <div class="info-card">
+        <h4>💾 Memory Consolidation</h4>
+        <p>The hippocampus "replays" your day's experiences during NREM sleep, transferring important memories to long-term cortical storage.</p>
+      </div>
+      <div class="info-card">
+        <h4>🎨 Dream Processing</h4>
+        <p>During REM sleep, your amygdala is highly active — helping process emotional memories. This is why sleep deprivation makes you emotionally reactive.</p>
+      </div>
+      <div class="info-card">
+        <h4>⚡ Neural Repair</h4>
+        <p>New neural connections formed during the day are strengthened during sleep. Cutting sleep short literally prevents you from learning properly.</p>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('emotions')">Next: Emotions →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ EMOTIONS ═══════════════ -->
+<div id="page-emotions" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 05</span>
+    <h2>Your Brain on <span class="glow-red">Emotions</span></h2>
+    <p>Pick an emotion and see which brain regions activate.</p>
+  </div>
+  <div class="emotion-selector">
+    <button class="emotion-btn" onclick="selectEmotion('fear')" style="border-color:rgba(255,77,109,0.4);">😨 Fear</button>
+    <button class="emotion-btn" onclick="selectEmotion('joy')" style="border-color:rgba(255,200,66,0.4);">😄 Joy</button>
+    <button class="emotion-btn" onclick="selectEmotion('love')" style="border-color:rgba(255,100,150,0.4);">❤️ Love</button>
+    <button class="emotion-btn" onclick="selectEmotion('anger')" style="border-color:rgba(255,100,50,0.4);">😤 Anger</button>
+    <button class="emotion-btn" onclick="selectEmotion('sadness')" style="border-color:rgba(100,150,255,0.4);">😢 Sadness</button>
+    <button class="emotion-btn" onclick="selectEmotion('curiosity')" style="border-color:rgba(0,255,179,0.4);">🤔 Curiosity</button>
+  </div>
+  <div class="emotion-display" id="emotionDisplay" style="display:none;">
+    <div class="brain-lit">
+      <svg id="emotionBrain" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" width="260">
+        <path d="M150 30 C105 30 68 50 64 78 C61 93 67 105 76 115 C64 122 57 135 59 150 C62 165 74 174 90 172 C95 183 105 191 118 196 L182 196 C195 191 205 183 210 172 C226 174 238 165 241 150 C243 135 236 122 224 115 C233 105 239 93 236 78 C232 50 195 30 150 30Z" fill="rgba(0,20,40,0.8)" stroke="rgba(0,229,255,0.3)" stroke-width="1"/>
+        <ellipse id="em-amygdala-l" cx="122" cy="148" rx="14" ry="10" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1" transition="all 0.5s"/>
+        <ellipse id="em-amygdala-r" cx="178" cy="148" rx="14" ry="10" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <text x="150" y="152" text-anchor="middle" fill="rgba(150,200,255,0.6)" font-size="7" font-family="Syne,sans-serif">Amygdala</text>
+        <path id="em-prefrontal" d="M150 30 C130 30 112 37 100 48 C92 56 88 66 88 78 C105 72 126 68 150 68 C174 68 195 72 212 78 C212 66 208 56 200 48 C188 37 170 30 150 30Z" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <text x="150" y="55" text-anchor="middle" fill="rgba(150,200,255,0.6)" font-size="7" font-family="Syne,sans-serif">Prefrontal</text>
+        <ellipse id="em-hippocampus" cx="150" cy="125" rx="28" ry="16" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <text x="150" y="129" text-anchor="middle" fill="rgba(150,200,255,0.6)" font-size="7" font-family="Syne,sans-serif">Hippocampus</text>
+        <ellipse id="em-nucleus" cx="150" cy="170" rx="18" ry="10" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <text x="150" y="174" text-anchor="middle" fill="rgba(150,200,255,0.6)" font-size="7" font-family="Syne,sans-serif">Nucleus Acc.</text>
+        <path id="em-insula" d="M86 100 C82 110 80 122 82 134 C86 126 90 118 96 112Z" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <path id="em-insula2" d="M214 100 C218 110 220 122 218 134 C214 126 210 118 204 112Z" fill="rgba(100,100,100,0.3)" stroke="rgba(150,150,150,0.3)" stroke-width="1"/>
+        <text x="75" y="120" text-anchor="middle" fill="rgba(150,200,255,0.5)" font-size="6" font-family="Syne,sans-serif">Insula</text>
+      </svg>
+    </div>
+    <div class="emotion-info" id="emotionInfo"></div>
+  </div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('plasticity')">Next: Neuroplasticity →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ NEUROPLASTICITY ═══════════════ -->
+<div id="page-plasticity" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 06</span>
+    <h2><span class="glow-green">Neuroplasticity</span></h2>
+    <p>Your brain physically rewires itself every time you learn something. Watch it happen.</p>
+  </div>
+  <div class="plasticity-demo">
+    <div class="connections-wrap">
+      <div class="connections-count" id="connCount">Connections: 0</div>
+      <canvas id="connectionsCanvas" width="760" height="300"></canvas>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">Each click = learning something new → new neural connections form</p>
+      <button class="learn-btn" onclick="addConnection()">🌱 Learn Something New</button>
+      <button class="btn-ghost" style="margin-left:1rem;" onclick="resetConnections()">Reset</button>
+    </div>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <h4>Hebbian Learning</h4>
+      <p>"Neurons that fire together, wire together." Every time two neurons activate simultaneously, the connection between them literally strengthens.</p>
+    </div>
+    <div class="info-card">
+      <h4>Synaptic Pruning</h4>
+      <p>Your brain removes unused connections — especially during teenage years. This is why your interests become more defined as you grow up.</p>
+    </div>
+    <div class="info-card">
+      <h4>Neurogenesis</h4>
+      <p>Contrary to old belief, you DO grow new neurons — especially in the hippocampus. Exercise, sleep, and learning are the biggest triggers.</p>
+    </div>
+    <div class="info-card">
+      <h4>The 10,000 Hour Myth</h4>
+      <p>Expertise isn't just practice time — it's <em>deliberate</em> practice that challenges your brain just beyond its current ability, forcing new connections.</p>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('facts')">Next: Mind-Blowing Facts →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ FACTS ═══════════════ -->
+<div id="page-facts" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 07</span>
+    <h2>🤯 Mind-Blowing <span class="glow">Facts</span></h2>
+    <p>12 things about your brain that will genuinely surprise you.</p>
+  </div>
+  <div class="facts-grid" id="factsGrid"></div>
+  <div style="text-align:center;padding:2rem 2rem 3rem;">
+    <button class="btn-primary" onclick="showPage('quiz')">Final Challenge: Brain Quiz →</button>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="page-quiz" class="page">
+  <div class="page-header">
+    <span class="tag">Chapter 08</span>
+    <h2>What <span class="glow-gold">Brain Type</span> Are You?</h2>
+    <p>6 questions. Discover how your mind really works.</p>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizContent"></div>
+      <div class="quiz-result" id="quizResult">
+        <div class="result-type" id="resultType"></div>
+        <div class="result-badge" id="resultBadge"></div>
+        <p class="result-desc" id="resultDesc"></p>
+        <p style="color:var(--muted);font-size:0.85rem;font-style:italic;" id="resultScience"></p>
+        <button class="btn-primary" style="margin-top:2rem;" onclick="resetQuiz()">Retake Quiz</button>
+        <button class="btn-ghost" style="margin-top:1rem;margin-left:1rem;" onclick="showPage('about')">Meet the Creator →</button>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 <span>NeurOS</span> · Nilaksha Srivastava</footer>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="page-about" class="page">
+  <div class="page-header">
+    <span class="tag">About</span>
+    <h2>Meet the <span class="glow">Creator</span></h2>
+  </div>
+  <div class="about-container">
+    <div class="about-card">
+      <div class="about-avatar">N</div>
+      <div class="about-name">Nilaksha Srivastava</div>
+      <div style="color:var(--muted);font-size:0.85rem;margin-bottom:1.2rem;">nilakshasrivastava@gmail.com</div>
+      <p class="about-bio">I built NeurOS because I studied neuroscience and got completely obsessed. The brain is the most incredible object in the universe — and most people never get to see how it actually works. I care deeply about making science accessible to everyone — not just people with textbooks.</p>
+      <div class="about-links" style="margin-top:1.8rem;">
+        <a href="https://www.instagram.com/thenilaksha?igsh=MWgzNDRxMjE1ZmxqeQ==" class="about-link" target="_blank" style="display:inline-flex;align-items:center;gap:0.55rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="https://x.com/thenilaksha" class="about-link" target="_blank" style="display:inline-flex;align-items:center;gap:0.55rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          X (Twitter)
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;">
+    <span style="color:var(--muted);font-size:0.88rem;">© 2026 <span style="color:var(--cyan);">NeurOS</span> · Nilaksha Srivastava. All rights reserved.</span>
+  </footer>
+</div>
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if(page) { page.classList.add('active'); window.scrollTo(0,0); }
+  const navEl = document.getElementById('nav-' + id);
+  if(navEl) navEl.classList.add('active');
+  if(id === 'neuron') initNeuron();
+  if(id === 'plasticity') initConnections();
+  if(id === 'sleep') initSleep();
+  if(id === 'facts') initFacts();
+  if(id === 'quiz') initQuiz();
+}
+
+// ── NEURON CANVAS ──
+let neuronFired = false;
+function initNeuron() {
+  const canvas = document.getElementById('neuronCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  drawNeuronIdle(ctx, canvas);
+}
+function drawNeuronIdle(ctx, canvas) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const w=canvas.width, h=canvas.height;
+  // Dendrites
+  ctx.strokeStyle='rgba(0,180,255,0.4)'; ctx.lineWidth=2;
+  const dendrites=[[60,h/2,20,h/2-40],[60,h/2,15,h/2+40],[60,h/2,10,h/2-70],[60,h/2,8,h/2+70]];
+  dendrites.forEach(([x,y,ex,ey])=>{
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey); ctx.stroke();
+  });
+  // Cell body
+  const grad=ctx.createRadialGradient(120,h/2,0,120,h/2,45);
+  grad.addColorStop(0,'rgba(0,150,255,0.4)'); grad.addColorStop(1,'rgba(0,50,120,0.2)');
+  ctx.fillStyle=grad; ctx.strokeStyle='rgba(0,229,255,0.6)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(120,h/2,42,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // Nucleus
+  ctx.fillStyle='rgba(0,229,255,0.3)'; ctx.beginPath(); ctx.arc(120,h/2,18,0,Math.PI*2); ctx.fill();
+  // Axon
+  ctx.strokeStyle='rgba(0,229,255,0.4)'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(162,h/2); ctx.lineTo(580,h/2); ctx.stroke();
+  // Myelin
+  for(let i=0;i<6;i++){
+    const mx=200+i*58;
+    ctx.fillStyle='rgba(0,100,200,0.25)'; ctx.strokeStyle='rgba(0,180,255,0.3)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.ellipse(mx,h/2,20,14,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+  // Terminal
+  ctx.fillStyle='rgba(0,229,255,0.2)'; ctx.strokeStyle='rgba(0,229,255,0.5)'; ctx.lineWidth=1.5;
+  [[590,h/2-20],[590,h/2],[590,h/2+20]].forEach(([x,y])=>{
+    ctx.beginPath(); ctx.arc(x,y,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  });
+  // Labels
+  ctx.fillStyle='rgba(100,180,255,0.7)'; ctx.font='11px Syne,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Dendrites',35,28);
+  ctx.fillText('Cell Body',120,25);
+  ctx.fillText('Axon',370,35);
+  ctx.fillText('Myelin',370,h-15);
+  ctx.fillText('Synapse',600,28);
+}
+
+function fireNeuron() {
+  const canvas = document.getElementById('neuronCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let x = 162; const h=canvas.height;
+  drawNeuronIdle(ctx,canvas);
+  function animate(){
+    drawNeuronIdle(ctx,canvas);
+    const grad=ctx.createRadialGradient(x,h/2,0,x,h/2,12);
+    grad.addColorStop(0,'rgba(0,255,255,0.9)');
+    grad.addColorStop(0.5,'rgba(0,150,255,0.6)');
+    grad.addColorStop(1,'rgba(0,100,255,0)');
+    ctx.fillStyle=grad;
+    ctx.beginPath(); ctx.arc(x,h/2,12,0,Math.PI*2); ctx.fill();
+    // Glow trail
+    ctx.fillStyle='rgba(0,229,255,0.15)';
+    ctx.beginPath(); ctx.arc(x-20,h/2,8,0,Math.PI*2); ctx.fill();
+    x+=6;
+    if(x<610) requestAnimationFrame(animate);
+    else {
+      // Flash terminals
+      [[590,h/2-20],[590,h/2],[590,h/2+20]].forEach(([tx,ty])=>{
+        ctx.fillStyle='rgba(0,255,255,0.8)'; ctx.beginPath(); ctx.arc(tx,ty,10,0,Math.PI*2); ctx.fill();
+      });
+    }
+  }
+  // Flash soma
+  ctx.fillStyle='rgba(0,229,255,0.6)'; ctx.beginPath(); ctx.arc(120,h/2,42,0,Math.PI*2); ctx.fill();
+  setTimeout(animate,100);
+}
+
+// ── BRAIN MAP ──
+const regions = {
+  frontal: {
+    name:'Frontal Lobe',
+    color:'#6699ff',
+    desc:'The CEO of your brain. Responsible for decision-making, personality, reasoning, planning, impulse control, and working memory. The last region to fully develop — not until around age 25.',
+    facts:['Damage here can change your personality completely','Controls voluntary movement','Home of Broca\'s area — speech production','Takes 25 years to fully mature']
+  },
+  parietal: {
+    name:'Parietal Lobe',
+    color:'#64d8ff',
+    desc:'Processes sensory information from your body — touch, pain, temperature, and spatial awareness. Helps you know where you are in space.',
+    facts:['Integrates all sensory information','Spatial navigation and body awareness','Damage causes "hemispatial neglect" — ignoring half the world','Larger in mathematicians and musicians']
+  },
+  temporal: {
+    name:'Temporal Lobe',
+    color:'#64ffc8',
+    desc:'Processes sound and is crucial for language comprehension. Also plays a key role in memory formation and emotional associations.',
+    facts:['Contains Wernicke\'s area — language understanding','Primary auditory cortex lives here','Damage causes inability to recognize familiar faces','Directly connected to the hippocampus']
+  },
+  occipital: {
+    name:'Occipital Lobe',
+    color:'#ffd264',
+    desc:'Dedicated almost entirely to vision. Processes color, shape, motion, and depth perception. Your "seeing" brain.',
+    facts:['About 30% of your cortex processes vision','Can recognize faces in milliseconds','Damage causes "cortical blindness" despite normal eyes','Processes visual information from opposite eye']
+  },
+  cerebellum: {
+    name:'Cerebellum',
+    color:'#ff7090',
+    desc:'The "little brain" — contains more neurons than the rest of the brain combined. Controls balance, coordination, and fine motor skills. Also involved in learning.',
+    facts:['Contains 50% of all brain neurons','Essential for riding a bike, playing piano','10× smaller than cerebrum but same neuron count','Coordinates movement before you consciously decide to move']
+  },
+  amygdala: {
+    name:'Amygdala',
+    color:'#ffb040',
+    desc:'Your brain\'s alarm system. Two almond-shaped structures deep in the brain that process fear, threat detection, and emotional memories. It fires before you consciously realize danger.',
+    facts:['Fires in 12 milliseconds — before consciousness','Creates "flashbulb memories" of traumatic events','Overactive in anxiety disorders','Directly linked to stress hormones cortisol and adrenaline']
+  },
+  hippocampus: {
+    name:'Hippocampus',
+    color:'#c090ff',
+    desc:'Your brain\'s memory writer. Converts short-term memories to long-term storage. Also critical for spatial navigation — London taxi drivers have enlarged hippocampi.',
+    facts:['Seahorse-shaped — named after Greek for seahorse','One of the few brain areas that grows new neurons','Severely damaged in Alzheimer\'s disease','Active during REM sleep, replaying your day']
+  }
+};
+
+function selectRegion(id) {
+  const r = regions[id];
+  if(!r) return;
+  document.querySelectorAll('.brain-region').forEach(el => {
+    el.style.opacity='0.7'; el.style.filter='';
+  });
+  const el = document.getElementById('region-'+id);
+  if(el) { el.style.opacity='1'; el.style.filter='url(#glow-filter)'; }
+  const panel = document.getElementById('regionPanel');
+  panel.innerHTML = `
+    <h3 style="color:${r.color}">${r.name}</h3>
+    <p>${r.desc}</p>
+    <div class="region-facts">
+      ${r.facts.map(f=>`<div class="region-fact">${f}</div>`).join('')}
+    </div>`;
+}
+
+// ── MEMORY TEST ──
+const memoryWords = ['Ocean','Thunder','Lantern','Silk','Labyrinth','Crimson','Nebula','Catalyst'];
+let memoryAnswers = [];
+
+function startMemoryTest() {
+  document.getElementById('memPhase1').style.display='none';
+  document.getElementById('memPhase2').style.display='block';
+  const grid = document.getElementById('wordsGrid');
+  grid.innerHTML = '';
+  memoryWords.forEach((w,i)=>{
+    const chip = document.createElement('div');
+    chip.className='word-chip';
+    chip.style.animationDelay=(i*0.1)+'s';
+    chip.textContent=w; grid.appendChild(chip);
+  });
+  let t=4;
+  const cd = document.getElementById('memCountdown');
+  cd.textContent='Hiding in '+t+'...';
+  const interval=setInterval(()=>{
+    t--;
+    if(t>0) cd.textContent='Hiding in '+t+'...';
+    else {
+      clearInterval(interval);
+      document.getElementById('memPhase2').style.display='none';
+      document.getElementById('memPhase3').style.display='block';
+      const rg=document.getElementById('recallGrid');
+      rg.innerHTML='';
+      for(let i=0;i<8;i++){
+        const inp=document.createElement('input');
+        inp.className='recall-input'; inp.placeholder='Word '+(i+1);
+        inp.type='text'; rg.appendChild(inp);
+      }
+    }
+  },1000);
+}
+
+function checkMemory() {
+  const inputs=[...document.querySelectorAll('.recall-input')];
+  const answers=inputs.map(i=>i.value.trim().toLowerCase());
+  const correct=memoryWords.filter(w=>answers.includes(w.toLowerCase()));
+  const score=correct.length;
+  document.getElementById('memPhase3').style.display='none';
+  const result=document.getElementById('memResult');
+  result.classList.add('show');
+  document.getElementById('memScore').textContent=score+'/8';
+  const msgs=['Your working memory is warming up!','Average working memory!','Above average — impressive!','Exceptional recall!'];
+  document.getElementById('memMsg').textContent=score<=2?msgs[0]:score<=4?msgs[1]:score<=6?msgs[2]:msgs[3];
+  document.getElementById('memCorrect').innerHTML='<p style="color:var(--muted);font-size:0.88rem;">You remembered: '+correct.map(w=>`<span style="color:var(--cyan);font-weight:600">${w}</span>`).join(', ')+'</p>';
+}
+
+function resetMemory() {
+  document.getElementById('memResult').classList.remove('show');
+  document.getElementById('memPhase1').style.display='block';
+}
+
+// ── SLEEP ──
+function initSleep() {
+  const stages=[
+    {label:'Awake',pct:5,color:'rgba(255,200,66,0.7)',desc:'Brief moments of wakefulness between cycles — completely normal. Your brain is still active, consolidating transitions.'},
+    {label:'N1 Light',pct:10,color:'rgba(0,180,255,0.5)',desc:'Drifting off. Muscle twitches are common. Theta waves replace alpha waves. Heart rate slows, body temperature drops.'},
+    {label:'N2 Sleep',pct:45,color:'rgba(0,150,255,0.65)',desc:'The bulk of your sleep. Sleep spindles — bursts of neural activity — help consolidate memories and protect sleep from noise.'},
+    {label:'N3 Deep',pct:20,color:'rgba(0,80,200,0.8)',desc:'Delta waves dominate. Growth hormone released. Brain flushes waste proteins. Hardest to wake from. Most restorative phase.'},
+    {label:'REM',pct:20,color:'rgba(0,229,255,0.75)',desc:'Your brain is nearly as active as when awake. Eyes move rapidly. Dreams occur. Emotional memory processing. Body is paralysed.'},
+  ];
+  const container=document.getElementById('sleepStages');
+  if(!container||container.children.length>0) return;
+  stages.forEach((s,i)=>{
+    const div=document.createElement('div');
+    div.className='sleep-stage';
+    div.innerHTML=`
+      <div class="stage-bar-wrap">
+        <div class="stage-label">${s.label}</div>
+        <div class="stage-bar-bg">
+          <div class="stage-bar" style="width:0%;background:${s.color};color:rgba(0,0,0,0.7);">${s.label}</div>
+        </div>
+        <div class="stage-pct">${s.pct}%</div>
+      </div>
+      <div class="stage-desc">${s.desc}</div>`;
+    div.onclick=()=>div.classList.toggle('open');
+    container.appendChild(div);
+    setTimeout(()=>{ div.querySelector('.stage-bar').style.width=s.pct+'%'; },300+i*150);
+  });
+}
+
+// ── EMOTIONS ──
+const emotions = {
+  fear:{ color:'#ff4d6d', regions:['em-amygdala-l','em-amygdala-r','em-insula','em-insula2'],
+    name:'😨 Fear', title:'Fear',
+    desc:'The amygdala fires within 12ms — before your conscious mind even registers the threat. It triggers the fight-or-flight response via the hypothalamus, flooding your body with cortisol and adrenaline. The insula processes the physical sensations — racing heart, sweaty palms.',
+    regions_text:'Amygdala (primary), Insula, Hypothalamus, Prefrontal Cortex (trying to calm it down)' },
+  joy:{ color:'#ffc842', regions:['em-nucleus','em-prefrontal'],
+    name:'😄 Joy', title:'Joy',
+    desc:'The nucleus accumbens floods with dopamine — the brain\'s reward molecule. The prefrontal cortex lights up with positive anticipation. Serotonin rises, creating a sense of wellbeing. This is why achieving goals feels good — it\'s literally a chemical reward.',
+    regions_text:'Nucleus Accumbens (dopamine), Prefrontal Cortex, Ventral Tegmental Area' },
+  love:{ color:'#ff80aa', regions:['em-nucleus','em-hippocampus','em-amygdala-l','em-amygdala-r'],
+    name:'❤️ Love', title:'Love',
+    desc:'Romantic love deactivates the prefrontal cortex — literally turning off critical thinking (hence "love is blind"). Dopamine, oxytocin, and vasopressin surge. The hippocampus stores memories of the person. The amygdala softens its threat response for them specifically.',
+    regions_text:'Nucleus Accumbens, Hippocampus, Amygdala (suppressed), VTA (oxytocin)' },
+  anger:{ color:'#ff6030', regions:['em-amygdala-l','em-amygdala-r','em-insula','em-insula2','em-prefrontal'],
+    name:'😤 Anger', title:'Anger',
+    desc:'The amygdala hijacks the prefrontal cortex — overriding rational thought with the urge to fight. Blood flow increases to muscles. The insula processes the heat of injustice. Deep breathing works because it physically re-engages the prefrontal cortex to regain control.',
+    regions_text:'Amygdala (dominant), Insula, Prefrontal Cortex (struggling), Hypothalamus' },
+  sadness:{ color:'#6699ff', regions:['em-hippocampus','em-amygdala-l','em-amygdala-r','em-insula','em-insula2'],
+    name:'😢 Sadness', title:'Sadness',
+    desc:'The hippocampus retrieves sad memories, the amygdala amplifies their emotional weight, and the insula creates the physical feeling of heaviness or aching in the chest. Serotonin and dopamine levels drop. Crying actually releases oxytocin and endorphins — a genuine relief mechanism.',
+    regions_text:'Hippocampus, Amygdala, Insula (physical sadness), Subgenual PFC' },
+  curiosity:{ color:'#00ffb3', regions:['em-prefrontal','em-hippocampus','em-nucleus'],
+    name:'🤔 Curiosity', title:'Curiosity',
+    desc:'Curiosity activates the mesolimbic dopamine system — the same reward pathway as joy. The hippocampus goes into encoding mode, ready to store new information. The prefrontal cortex engages to form questions. Studies show curious states improve memory for information 6 hours later.',
+    regions_text:'Prefrontal Cortex, Hippocampus, Nucleus Accumbens (dopamine), VTA' },
+};
+
+function selectEmotion(id) {
+  const e=emotions[id]; if(!e) return;
+  document.querySelectorAll('.emotion-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('emotionDisplay').style.display='grid';
+  // Reset all regions
+  ['em-amygdala-l','em-amygdala-r','em-prefrontal','em-hippocampus','em-nucleus','em-insula','em-insula2'].forEach(rid=>{
+    const el=document.getElementById(rid);
+    if(el){ el.setAttribute('fill','rgba(40,40,80,0.4)'); el.setAttribute('stroke','rgba(100,100,150,0.3)'); }
+  });
+  // Light up active regions
+  e.regions.forEach(rid=>{
+    const el=document.getElementById(rid);
+    if(el){
+      el.setAttribute('fill', hexToRgba(e.color,0.45));
+      el.setAttribute('stroke', e.color);
+      el.style.filter='url(#glow-filter)';
+    }
+  });
+  document.getElementById('emotionInfo').innerHTML=`
+    <h3 style="color:${e.color}">${e.name}</h3>
+    <p>${e.desc}</p>
+    <div style="margin-top:1rem;padding:0.8rem 1rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.82rem;color:var(--muted);">
+      <strong style="color:#fff;">Active regions:</strong> ${e.regions_text}
+    </div>`;
+}
+function hexToRgba(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgba(${r},${g},${b},${a})`;}
+
+// ── CONNECTIONS ──
+let nodes=[], connections=[], animFrame;
+function initConnections(){
+  const canvas=document.getElementById('connectionsCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth||760; canvas.height=300;
+  nodes=[]; connections=[];
+  document.getElementById('connCount').textContent='Connections: 0';
+  for(let i=0;i<12;i++){
+    nodes.push({x:60+Math.random()*(canvas.width-120),y:40+Math.random()*220,r:6,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,color:`rgba(0,${150+Math.floor(Math.random()*100)},255,0.8)`});
+  }
+  if(animFrame) cancelAnimationFrame(animFrame);
+  drawConnections(ctx,canvas);
+}
+function drawConnections(ctx,canvas){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // Draw connections
+  connections.forEach(c=>{
+    const a=nodes[c[0]],b=nodes[c[1]];
+    const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    grad.addColorStop(0,'rgba(0,229,255,0.5)'); grad.addColorStop(1,'rgba(0,100,255,0.3)');
+    ctx.strokeStyle=grad; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  });
+  // Draw nodes
+  nodes.forEach(n=>{
+    n.x+=n.vx; n.y+=n.vy;
+    if(n.x<20||n.x>canvas.width-20) n.vx*=-1;
+    if(n.y<20||n.y>canvas.height-20) n.vy*=-1;
+    const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*2);
+    g.addColorStop(0,'rgba(0,229,255,0.9)'); g.addColorStop(1,'rgba(0,100,255,0.1)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(0,229,255,0.6)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r+3,0,Math.PI*2); ctx.stroke();
+  });
+  animFrame=requestAnimationFrame(()=>drawConnections(ctx,canvas));
+}
+function addConnection(){
+  if(nodes.length<20){
+    const canvas=document.getElementById('connectionsCanvas');
+    nodes.push({x:60+Math.random()*(canvas.width-120),y:40+Math.random()*220,r:6,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4});
+  }
+  const a=Math.floor(Math.random()*nodes.length);
+  let b=Math.floor(Math.random()*nodes.length);
+  while(b===a) b=Math.floor(Math.random()*nodes.length);
+  if(!connections.find(c=>(c[0]===a&&c[1]===b)||(c[0]===b&&c[1]===a)))
+    connections.push([a,b]);
+  document.getElementById('connCount').textContent='Connections: '+connections.length;
+}
+function resetConnections(){ initConnections(); }
+
+// ── FACTS ──
+const facts=[
+  {num:'01',text:'Your brain generates about 23 watts of electricity — enough to power a small light bulb.', tag:'Energy'},
+  {num:'02',text:'You have more neural connections in your brain than there are stars in the Milky Way galaxy.', tag:'Scale'},
+  {num:'03',text:'Your brain can\'t actually feel pain. It has no pain receptors — which is why brain surgery can be done while you\'re awake.', tag:'Anatomy'},
+  {num:'04',text:'The human brain can process an image in as little as 13 milliseconds — 10× faster than you can blink.', tag:'Speed'},
+  {num:'05',text:'About 75% of your brain is water. Being dehydrated by even 2% can impair your memory and ability to concentrate.', tag:'Health'},
+  {num:'06',text:'Your brain physically shrinks during sleep to allow cerebrospinal fluid to flush out toxic waste proteins linked to Alzheimer\'s.', tag:'Sleep'},
+  {num:'07',text:'Forgetting isn\'t a bug — it\'s a feature. Selectively erasing unimportant memories makes space and reduces cognitive load.', tag:'Memory'},
+  {num:'08',text:'Reading aloud activates different brain regions than reading silently — and improves retention by up to 25%.', tag:'Learning'},
+  {num:'09',text:'The smell of something can trigger memories faster and more vividly than any other sense — the olfactory bulb is directly wired to the hippocampus.', tag:'Senses'},
+  {num:'10',text:'Your brain is still active during sleep — and arguably doing its most important work: consolidating memories and predicting tomorrow.', tag:'Sleep'},
+  {num:'11',text:'Exercise literally grows new brain cells. A 20-minute walk can improve focus and decision-making for up to 2 hours afterward.', tag:'Neuroplasticity'},
+  {num:'12',text:'You cannot multitask. What feels like multitasking is your brain rapidly switching between tasks — losing up to 40% efficiency each switch.', tag:'Focus'},
+];
+function initFacts(){
+  const grid=document.getElementById('factsGrid');
+  if(grid.children.length>0) return;
+  facts.forEach((f,i)=>{
+    const card=document.createElement('div');
+    card.className='fact-card';
+    card.style.animationDelay=(i*0.07)+'s';
+    card.innerHTML=`<div class="fact-num">${f.num}</div><div class="fact-text">${f.text}</div><span class="fact-tag">${f.tag}</span>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── QUIZ ──
+const quizData=[
+  {q:'When you have a problem to solve, you typically…',opts:['Break it into logical steps','Go with your gut instinct','Talk it through with someone','Visualize the solution'],scores:[0,1,2,3]},
+  {q:'Which activity sounds most appealing right now?',opts:['Analyzing data or a puzzle','A creative project or art','Meeting new people','Exploring a new place'],scores:[0,3,2,1]},
+  {q:'When learning something new, you prefer to…',opts:['Read about it thoroughly','Jump in and try it','Watch someone demonstrate','Discuss it and ask questions'],scores:[0,1,3,2]},
+  {q:'Under stress, you tend to…',opts:['Make a plan and execute','Feel intensely then recover','Seek support from others','Distract yourself with activity'],scores:[0,1,2,3]},
+  {q:'Your friends would describe you as…',opts:['The logical one','The creative one','The empathetic one','The spontaneous one'],scores:[0,3,2,1]},
+  {q:'What fascinates you most about the brain?',opts:['How it processes information','How it creates art and ideas','How it connects to emotions','How it controls the body'],scores:[0,3,1,2]},
+];
+let quizAnswers=[];
+function initQuiz(){
+  quizAnswers=[];
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuestion(0);
+}
+function renderQuestion(idx){
+  if(idx>=quizData.length){ showResult(); return; }
+  const q=quizData[idx];
+  const prog=document.getElementById('quizProgress');
+  prog.innerHTML=quizData.map((_,i)=>`<div class="q-dot${i<idx?' done':''}"></div>`).join('');
+  document.getElementById('quizContent').innerHTML=`
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${idx},${i})">${o}</button>`).join('')}
+    </div>`;
+}
+function answerQuiz(qIdx,optIdx){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.quiz-opt')[optIdx].classList.add('selected');
+  quizAnswers.push(quizData[qIdx].scores[optIdx]);
+  setTimeout(()=>renderQuestion(qIdx+1),300);
+}
+function showResult(){
+  const sum=quizAnswers.reduce((a,b)=>a+b,0);
+  const avg=sum/quizAnswers.length;
+  const types=[
+    {name:'The Analytical Mind 🧊',badge:'Prefrontal Planner',color:'#6699ff',
+     desc:'Your frontal lobe leads the way. You break problems down systematically, think before acting, and trust logic over instinct. You likely excel in science, strategy, and structured thinking.',
+     science:'High prefrontal cortex engagement — associated with executive function, working memory, and deliberate reasoning.'},
+    {name:'The Kinesthetic Explorer 🔥',badge:'Motor Maverick',color:'#ff9040',
+     desc:'Your brain learns by doing. You trust your body and instincts, pick things up through action, and get restless with too much theory. You\'re wired for real-world experience.',
+     science:'Strong motor cortex and cerebellar engagement — kinesthetic learners have high tactile-motor integration.'},
+    {name:'The Social Brain ❤️',badge:'Mirror Neuron Master',color:'#ff80aa',
+     desc:'Your brain\'s mirror neuron system is highly active. You understand people intuitively, feel what others feel, and think best in conversation. Empathy is your superpower.',
+     science:'High mirror neuron activity and limbic resonance — the foundation of social cognition and emotional intelligence.'},
+    {name:'The Creative Synthesizer 🌊',badge:'Default Mode Dreamer',color:'#00ffb3',
+     desc:'Your default mode network is exceptionally active — the brain\'s "imagination network." You connect dots others miss, think in images and metaphors, and generate novel ideas.',
+     science:'Strong default mode network (DMN) activity — associated with divergent thinking, creativity, and insight.'},
+  ];
+  const t=avg<1?types[0]:avg<1.8?types[1]:avg<2.5?types[2]:types[3];
+  document.getElementById('quizContent').style.display='none';
+  const result=document.getElementById('quizResult');
+  result.classList.add('show');
+  document.getElementById('resultType').textContent=t.name;
+  const badge=document.getElementById('resultBadge');
+  badge.textContent=t.badge;
+  badge.style.background=hexToRgba(t.color,0.15);
+  badge.style.color=t.color;
+  badge.style.border=`1px solid ${hexToRgba(t.color,0.4)}`;
+  document.getElementById('resultDesc').textContent=t.desc;
+  document.getElementById('resultScience').textContent='Neuroscience: '+t.science;
+}
+function resetQuiz(){
+  document.getElementById('quizContent').style.display='block';
+  initQuiz();
+}
+
+// Init
+initFacts();
+</script>
+</body>
+</html>
